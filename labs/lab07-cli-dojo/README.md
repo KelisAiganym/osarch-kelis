@@ -128,5 +128,5 @@ evidence/output-for-five-hardest.txt — output of challenges 7, 13, 16, 17 and 
 - Two windows wrote to the same session-log.txt, so its sections are out of order. It is included as raw evidence.
 
 ## Evidence
-* [evidence/](https://github.com/Muracat/osarch-muratbek/blob/main/labs/lab07-cli-dojo/evidence) — output-for-five-hardest.txt: output of the five hardest challenges, made with `>>`, one header line per challenge.
+* [evidence/](https://github.com/Muracat/osarch-kelis/blob/main/labs/lab07-cli-dojo/evidence) — output-for-five-hardest.txt: output of the five hardest challenges, made with `>>`, one header line per challenge.
 * session-log.txt: raw log of the commands and clock times from the re-run, copied unchanged.
