@@ -1,5 +1,5 @@
 # Lab 7 — CLI dojo
-Pair:Kelis Aiganym
+Pair: Kelis Aiganym
 Machine: Windows guest (10.0.26300) in VirtualBox, host name winda, user vboxuser · Date: 2026-12-06
 Started: 01:00 PM · Finished: 01:49 PM
 
@@ -125,8 +125,7 @@ evidence/output-for-five-hardest.txt — output of challenges 7, 13, 16, 17 and 
 - Challenge 20: my first window was not elevated, sfc said "You must be an administrator running a console session". I opened Windows Terminal with Run as administrator and ran 18 and 20 again there.
 - Challenge 19: /LOG:C:\dojo-robocopy.log failed with "Access is denied" and "Invalid Parameter #6", because a normal user cannot write to the root of C:. I moved the log to %USERPROFILE%.
 - Challenge 15: taskkill without /F ended one Notepad process, but PID 10196 could not be terminated. When I ran taskkill /f afterwards, no Notepad was left.
-- Two windows wrote to the same session-log.txt, so its sections are out of order. It is included as raw evidence.
+- Two windows wrote to the same session-log.txt on the VM, so its sections were out of order.
 
 ## Evidence
-* [evidence/](https://github.com/KelisAiganym/osarch-kelis/blob/main/labs/lab07-cli-dojo/evidence) — output-for-five-hardest.txt: output of the five hardest challenges, made with `>>`, one header line per challenge.
-* session-log.txt: raw log of the commands and clock times from the re-run, copied unchanged.
+* [evidence/](evidence/) — output-for-five-hardest.txt: output of the five hardest challenges, made with `>>`, one header line per challenge.
