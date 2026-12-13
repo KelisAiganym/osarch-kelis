@@ -1,110 +1,48 @@
-Lab 8 — OverTheWire Bandit (Levels 0–12) and Bash Automation
+# Lab 8 — Bandit 0–12, and my first bash script
+Kelis Aiganym, 5 group
 
-Kelis Aiganym, Group 5
+## Levels
 
-1. Bandit Level Solutions
-Level	Commands Used	Explanation
-0 → 1	ls -la followed by cat readme	First, I listed all files in the home directory. After finding readme, I opened it to retrieve the required password.
-1 → 2	ls -la and cat ./-	Since the target file was called -, I used ./ to specify its location explicitly and prevent cat from interpreting it as standard input.
-2 → 3	cat ./--spaces\ in\ this\ filename--	The filename contained spaces and began with hyphens. I escaped the spaces and added ./ so the terminal would recognize the entire string as one filename.
-3 → 4	ls -la inhere, followed by cat inhere/...Hiding-From-You	I checked the contents of the inhere directory using the hidden-file listing option. This revealed the file that was not displayed by a regular directory listing.
-4 → 5	file ./inhere/*, then cat ./inhere/-file07	I examined the file types to identify which one contained readable text. The command showed that -file07 was the appropriate file to open.
-5 → 6	find inhere -type f -size 1033c ! -executable	I used several search conditions to locate a file with the required size that was not executable. This narrowed the results down to the target file.
-6 → 7	find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null	Because the file could be located anywhere on the system, I searched from the root directory. I specified its owner, group and size while redirecting permission errors.
-7 → 8	grep "millionth" data.txt	I searched the large text file for the keyword millionth. The matching line contained the information needed for the next level.
-8 → 9	sort data.txt | uniq -u	I sorted the file before using uniq -u. Sorting was necessary because uniq identifies repeated lines only when they appear next to each other.
-9 → 10	strings data.txt | grep "==="	Since the file contained binary information, I used strings to extract readable sequences and then filtered the output using grep.
-10 → 11	base64 -d data.txt	The contents were encoded in Base64 format. I decoded them using the corresponding command to display the original message.
-11 → 12	tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt	The text was encrypted using ROT13. I applied the character substitution with tr to restore the original letters.
-12 → 13	cd "$(mktemp -d)" && cp ~/data.txt . && xxd -r data.txt > file.bin, followed by file identification, renaming and extraction with gzip, bzip2 and tar.	This task involved several layers of compressed data. I first reconstructed the binary file from its hexadecimal representation and then identified and extracted each compression layer until I obtained readable text.
-2. Bash Script Implementation
+| Level | Command | Reasoning (one sentence) |
+|-------|---------|--------------------------|
+| 0 → 1 | `ls -la`, then `cat readme` | The level page says the password is in a file called `readme` in the home folder, and `ls -la` showed it there. |
+| 1 → 2 | `ls -la`, then `cat ./-` | The file is named `-`, and `cat -` reads standard input instead, so I gave a path starting with `./` to make `-` a file name. |
+| 2 → 3 | `cat ./--spaces\ in\ this\ filename--` | `ls -la` showed the name has spaces and starts with `--`, so `./` stops it looking like an option and `\ ` escapes each space so the shell keeps the name as one argument. |
+| 3 → 4 | `ls -la inhere`, then `cat inhere/...Hiding-From-You` | The goal said the file is hidden in `inhere`, and plain `ls` skips names starting with a dot, so `ls -la` was needed to see its real name. |
+| 4 → 5 | `file ./inhere/*`, then `cat ./inhere/-file07` | "The only human-readable file" means checking the type of each file, and `file` showed only `-file07` as ASCII text (the others were `data`). |
+| 5 → 6 | `find inhere -type f -size 1033c ! -executable` | The goal gave three properties (size 1033 bytes, not executable, human-readable), and `find` can filter by size and permissions at once, which left one file. |
+| 6 → 7 | `find / -type f -user bandit7 -group bandit6 -size 33c 2>/dev/null` | The file is "somewhere on the server" with a known owner, group and size, so I searched from `/` by those properties and hid "Permission denied" errors with `2>/dev/null`. |
+| 7 → 8 | `grep "millionth" data.txt` | The password is next to the word "millionth", so `grep` prints only the line containing that word out of the whole huge file. |
+| 8 → 9 | `sort data.txt \| uniq -u` | "The only line that occurs once" — `uniq` only compares neighbouring lines, so I sorted first to put duplicates together, then `-u` kept the unique one. |
+| 9 → 10 | `strings data.txt \| grep "==="` | The file is mostly binary, so `strings` pulled out the readable text, and the goal said the password comes after several `=` signs. |
+| 10 → 11 | `base64 -d data.txt` | The goal said the data is base64-encoded, so decoding it with `base64 -d` gave readable text. |
+| 11 → 12 | `tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt` | Letters were rotated by 13 positions (ROT13), so `tr` maps each letter 13 places back; applying ROT13 again undoes it. |
+| 12 → 13 | `cd "$(mktemp -d)" && cp ~/data.txt . && xxd -r data.txt > file.bin`, then repeat `file`, rename with `mv` to `.gz`/`.bz2`, and unpack with `gzip -d` / `bzip2 -d` / `tar -xvf` (gzip → bzip2 → gzip → tar → tar → bzip2 → tar → gzip) | The file was a hexdump of a file compressed many times, so `xxd -r` turned it back into binary, `file` told me after every step which tool opens the next layer, and `mv` added the extension `gzip`/`bzip2` expect, until the result was ASCII text. |
 
-For this laboratory assignment, I created a Bash script named scripts/bandit.sh. Its purpose is to simplify the process of connecting to different Bandit levels.
+## The script
 
-The script accepts a level number as a command-line argument and uses it to construct the SSH username.
+`scripts/bandit.sh` connects me to one Bandit level. Call it with the level number:
 
-Example:
+```
+./scripts/bandit.sh 5      # same as: ssh bandit5@bandit.labs.overthewire.org -p 2220
+```
 
-bash
-./scripts/bandit.sh 5
+It replaces the one command from the table that I typed at every single level: the `ssh banditN@bandit.labs.overthewire.org -p 2220` connection, where only the number changes. The script builds the user name `bandit` + number and runs `ssh` with the host and port 2220. It stores no passwords — `ssh` asks for the password itself.
 
+Why these three checks:
+1. **Exactly one argument (`$#`)** — without a number the script cannot know which user to connect as, and extra arguments are probably a typo.
+2. **The argument is a number (`[[ $level =~ ^[0-9]+$ ]]`)** — otherwise `./bandit.sh abc` would try to log in as `banditabc`, which does not exist.
+3. **The number is in the range 0–12** — the levels I played; anything else would just fail at the password prompt.
 
-This executes the equivalent of:
+Every refusal prints an error and the usage line to **standard error** (`>&2`) and exits with code **1**, because a refusal is an error, not a normal result. All variables are quoted, and the first lines are `#!/usr/bin/env bash` and `set -euo pipefail`.
 
-bash
-ssh bandit5@bandit.labs.overthewire.org -p 2220
+## What did not work the first time
 
+At level 2 → 3 I first typed `cat "spaces in this filename"` and got `No such file or directory` — `ls -la` showed the real name also has `--` at the start and end. Then I typed `cat ./--spaces in this filename--` without quotes, and `cat` gave four errors: for `./--spaces`, `in`, `this` and `filename--`. That error taught me that the shell splits words at spaces before `cat` even runs, so one file name became four arguments. Escaping every space (`./--spaces\ in\ this\ filename--`) kept it as one argument and worked.
 
-Instead of manually entering the complete SSH command every time, I can simply provide the required level number.
+(A similar mistake at level 3 → 4: I guessed `cat inhere/.hidden`, but the hidden file was really called `...Hiding-From-You` — I should read `ls -la` before guessing.)
 
-The script performs three validation steps before establishing a connection:
-
-1. Argument count validation
-
-The variable $# checks how many arguments were provided. The script requires exactly one argument because it needs a single level number to continue.
-
-2. Numeric input validation
-
-The expression [[ $level =~ ^[0-9]+$ ]] verifies that the supplied value contains only digits. This prevents invalid usernames from being generated.
-
-3. Level range verification
-
-The script accepts values from 0 to 12. Any number outside this interval is rejected because these are the levels covered by my assignment.
-
-If the input does not satisfy the requirements, the script displays an error message and usage instructions. Error messages are redirected to standard error using >&2, and the program terminates with exit status 1.
-
-I also included two Bash configuration lines:
-
-#!/usr/bin/env bash specifies the interpreter.
-set -euo pipefail enables stricter error handling and helps prevent unexpected script behavior.
-
-All variables are enclosed in quotation marks to avoid problems with argument interpretation.
-
-The script does not contain any saved passwords. Authentication is handled directly by SSH when the connection is established.
-
-3. Problems Encountered During the Lab
-
-One of the difficulties I experienced occurred while completing level 2 → 3.
-
-Initially, I tried opening the file using:
-
-bash
-cat "spaces in this filename"
-
-
-However, the terminal returned a No such file or directory error. After checking the directory contents with ls -la, I discovered that I had not included the hyphens at the beginning and end of the actual filename.
-
-My next attempt was:
-
-bash
-cat ./--spaces in this filename--
-
-
-This also failed because the shell interpreted each word separated by spaces as a separate argument. Consequently, cat attempted to open several different files instead of one.
-
-I corrected the command by escaping the spaces:
-
-bash
-cat ./--spaces\ in\ this\ filename--
-
-
-After this modification, the command worked correctly.
-
-I also encountered a similar issue in level 3 → 4. I initially assumed that the hidden file was named .hidden, but its actual name was ...Hiding-From-You. This showed me why checking directory contents before executing commands is important.
-
-4. Verification and Evidence
-
-The following files contain screenshots or terminal output demonstrating that the script works correctly:
-
-evidence/script-run-level-5.txt — demonstrates a successful SSH connection using level 5.
-evidence/script-run-no-argument.txt — shows how the program handles missing arguments and displays its exit status.
-evidence/shellcheck-clean.txt — contains the ShellCheck results confirming that no issues were detected.
-5. Conclusion
-
-During this laboratory exercise, I practiced using Linux commands to search for files, inspect their contents, identify file formats and decode different types of data.
-
-I also gained experience working with filenames containing special characters, hidden files, file permissions and compressed archives.
-
-The Bash scripting part helped me understand how to accept command-line arguments, validate user input, use conditional statements and automate repetitive SSH connections.
-
-Overall, this assignment improved my confidence in working with the Linux terminal and writing basic shell scripts.
+## Evidence
+- [evidence/script-run-level-5.txt](evidence/script-run-level-5.txt) — the script connecting as bandit5
+- [evidence/script-run-no-argument.txt](evidence/script-run-no-argument.txt) — the refusal and its exit code
+- [evidence/shellcheck-clean.txt](evidence/shellcheck-clean.txt) — ShellCheck with no findings
