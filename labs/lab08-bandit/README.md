@@ -1,5 +1,5 @@
 # Lab 8 — Bandit 0–12, and my first bash script
-Pair: Dinmukhamed + Amira · Date: 12.12.2026
+Kelis Aiganym, 5 group
 
 ## Levels
 
