@@ -1,0 +1,50 @@
+FINDSTR: Cannot open Time"
+
+Configuration for interface "Ethernet"
+    DNS servers configured through DHCP:  1.1.1.1
+                                          1.0.0.1
+    Register with which suffix:           Primary only
+
+
+Pinging 10.0.2.1 with 32 bytes of data:
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.0.2.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=97ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=96ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=94ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 94ms, Maximum = 97ms, Average = 95ms
+Non-authoritative answer:
+
+Server:  one.one.one.one
+Address:  1.1.1.1
+
+Name:    google.com
+Addresses:  2404:6800:4002:830::200e
+	  142.250.193.46
+
+
+Pinging google.com [142.250.193.46] with 32 bytes of data:
+Reply from 142.250.193.46: bytes=32 time=458ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=458ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=457ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=458ms TTL=128
+
+Ping statistics for 142.250.193.46:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 457ms, Maximum = 458ms, Average = 457ms
+"200"

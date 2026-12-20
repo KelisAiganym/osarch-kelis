@@ -1,0 +1,31 @@
+
+
+Windows IP Configuration
+
+Successfully flushed the DNS Resolver Cache.
+
+Configuration for interface "Ethernet"
+    DNS servers configured through DHCP:  1.1.1.1
+                                          1.0.0.1
+    Register with which suffix:           Primary only
+
+Non-authoritative answer:
+Server:  one.one.one.one
+Address:  1.1.1.1
+
+Name:    google.com
+Addresses:  2404:6800:4002:830::200e
+	  142.250.193.46
+
+
+Pinging google.com [142.250.193.46] with 32 bytes of data:
+Reply from 142.250.193.46: bytes=32 time=445ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=444ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=444ms TTL=128
+Reply from 142.250.193.46: bytes=32 time=443ms TTL=128
+
+Ping statistics for 142.250.193.46:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 443ms, Maximum = 445ms, Average = 444ms
+System Boot Time:              12/20/2026, 1:55:01 AM

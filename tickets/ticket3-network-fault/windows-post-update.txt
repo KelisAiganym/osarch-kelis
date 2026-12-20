@@ -1,0 +1,6 @@
+
+Configuration for interface "Ethernet"
+    Statically Configured DNS Servers:    10.255.255.53
+    Register with which suffix:           Primary only
+
+Ping request could not find host google.com. Please check the name and try again.

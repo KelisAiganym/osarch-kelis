@@ -1,0 +1,32 @@
+
+Admin State    State          Type             Interface Name
+-------------------------------------------------------------------------
+Enabled        Connected      Dedicated        Ethernet
+
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-Q8MN83C
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-8D-1B-75
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::d028:54eb:678d:1fef%3(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.0.2.4(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 1:50:37 AM
+   Lease Expires . . . . . . . . . . : Sunday, December 20, 2026 2:00:50 AM
+   Default Gateway . . . . . . . . . : 10.0.2.1
+   DHCP Server . . . . . . . . . . . : 10.0.2.2
+   DHCPv6 IAID . . . . . . . . . . . : 101187623
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-70-8E-F8-08-00-27-8D-1B-75
+   DNS Servers . . . . . . . . . . . : 10.255.255.53
+   NetBIOS over Tcpip. . . . . . . . : Enabled

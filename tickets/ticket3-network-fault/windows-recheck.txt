@@ -1,0 +1,23 @@
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=97ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=95ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 95ms, Maximum = 97ms, Average = 95ms
+
+Pinging google.com [172.217.26.46] with 32 bytes of data:
+Reply from 172.217.26.46: bytes=32 time=460ms TTL=128
+Reply from 172.217.26.46: bytes=32 time=460ms TTL=128
+Reply from 172.217.26.46: bytes=32 time=460ms TTL=128
+Reply from 172.217.26.46: bytes=32 time=459ms TTL=128
+
+Ping statistics for 172.217.26.46:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 459ms, Maximum = 460ms, Average = 459ms
+Mandatory Label\Medium Mandatory Level                        Label            S-1-16-8192                                                    
