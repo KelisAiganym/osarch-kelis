@@ -1,6 +1,6 @@
 # Ticket 3 — The intern cannot see the shared folder
 
-Robert Mirdzhalilov · Individual work on both guests with OpenAI Codex assistance
+Kelis Aiganym
 
 ## 1. What was asked
 
