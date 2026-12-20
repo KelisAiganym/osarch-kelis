@@ -9,7 +9,8 @@ Configuration for interface "Ethernet"
                                           1.0.0.1
     Register with which suffix:           Primary only
 
-Non-authoritative answer:
+Non-authoritative answer:
+
 Server:  one.one.one.one
 Address:  1.1.1.1
 
