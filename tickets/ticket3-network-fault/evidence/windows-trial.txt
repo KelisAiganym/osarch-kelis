@@ -3,7 +3,8 @@
 Windows IP Configuration
 
 Successfully flushed the DNS Resolver Cache.
-Non-authoritative answer:
+Non-authoritative answer:
+
 Server:  one.one.one.one
 Address:  1.1.1.1
 
